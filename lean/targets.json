@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-061949-5772-ConnectedDegreeMonotonePathExtremumEqualsDistinctPartBenchmark",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7a28ae4fad53e7a7b43ec4f47d24d9855e8b4fe3b664dc2573c50eaa4b89c2c8",
+      "source": {
+        "revision": "f9604eba990157a04772fd5ec91e595e3df7d9d7",
+        "path": "README.md",
+        "sha256": "e59342a4533b50c7b17c42eb02e2be8a368107ac7f361ab29e80a7e2936472c7",
+        "authors": [
+          "Yair Caro",
+          "Josef Lauri",
+          "Christina Zarb"
+        ],
+        "locator": "Degree Monotone Paths, arXiv:1405.1812v1, Section 5, p. 16. The definitions are in Section 1, pp. 1–2, and Section 3, pp. 11–12. The parameter range also appears in Theorem 3.5, p. 13.",
+        "prior_credit": "Caro, Lauri, and Zarb posed the equality conjecture in 2014. Trureturing’s CaroDegreeMonotoneExtremalRefutation.result gives the refutation by a connected graph on 49 vertices with 1,024 edges against a benchmark of 1,021."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $k$ and $n$ be integers with $k\\ge 3$ and $n\\ge \\frac{(k-1)(k+2)}{2}$.\n\nFor a finite connected simple graph $G$, let $\\operatorname{mp}(G)$ be the largest number of vertices of a simple path on which the degrees in $G$ are weakly increasing or weakly decreasing along the path. Define $f(n,k)$ as the maximum number of edges of such a graph on $n$ vertices with $\\operatorname{mp}(G)<k$.\n\nDefine $g(n,k)$ as the maximum of $\\sum_{1\\le i<j\\le k-1} a_i a_j$ over integer sequences $1\\le a_1<\\cdots<a_{k-1}$ with $\\sum_{i=1}^{k-1}a_i=n$.\n\nDoes $f(n,k)=g(n,k)$ hold for every such pair $(k,n)$?",
+          "title": "Caro–Lauri–Zarb’s conjecture on the degree-monotone path extremum and the distinct-part benchmark",
+          "value": "The formalization records the precise order threshold and the connected-graph reading of the 2014 conjecture. It gives a fixed statement against which to check the counterexample."
+        },
+        "zh": {
+          "statement": "设 $k$ 和 $n$ 为整数，满足 $k\\ge 3$ 且 $n\\ge \\frac{(k-1)(k+2)}{2}$。\n\n对有限连通简单图 $G$，令 $\\operatorname{mp}(G)$ 为度单调简单路径的最大顶点数。度单调指路径上各顶点在 $G$ 中的度沿路径顺序单调不减或单调不增。令 $f(n,k)$ 为具有 $n$ 个顶点且满足 $\\operatorname{mp}(G)<k$ 的这类图的最大边数。\n\n令 $g(n,k)$ 为 $\\sum_{1\\le i<j\\le k-1} a_i a_j$ 在满足 $1\\le a_1<\\cdots<a_{k-1}$ 且 $\\sum_{i=1}^{k-1}a_i=n$ 的整数序列上所取的最大值。\n\n对于每一对这样的 $(k,n)$，是否都有 $f(n,k)=g(n,k)$？",
+          "title": "卡罗、劳里和扎尔布关于度单调路径极值与互异分部基准的猜想",
+          "value": "形式化明确记录了 2014 年猜想对顶点数的下界及其连通图解读，为核对反例提供了固定命题。"
+        }
+      }
+    }
+  }
 }
