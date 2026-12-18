@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7a28ae4fad53e7a7b43ec4f47d24d9855e8b4fe3b664dc2573c50eaa4b89c2c8",
-      "source": {
-        "revision": "f9604eba990157a04772fd5ec91e595e3df7d9d7",
-        "path": "README.md",
-        "sha256": "e59342a4533b50c7b17c42eb02e2be8a368107ac7f361ab29e80a7e2936472c7",
-        "authors": [
-          "Yair Caro",
-          "Josef Lauri",
-          "Christina Zarb"
-        ],
-        "locator": "Degree Monotone Paths, arXiv:1405.1812v1, Section 5, p. 16. The definitions are in Section 1, pp. 1–2, and Section 3, pp. 11–12. The parameter range also appears in Theorem 3.5, p. 13.",
-        "prior_credit": "Caro, Lauri, and Zarb posed the equality conjecture in 2014. Trureturing’s CaroDegreeMonotoneExtremalRefutation.result gives the refutation by a connected graph on 49 vertices with 1,024 edges against a benchmark of 1,021."
-      },
       "reading": {
         "en": {
           "statement": "Let $k$ and $n$ be integers with $k\\ge 3$ and $n\\ge \\frac{(k-1)(k+2)}{2}$.\n\nFor a finite connected simple graph $G$, let $\\operatorname{mp}(G)$ be the largest number of vertices of a simple path on which the degrees in $G$ are weakly increasing or weakly decreasing along the path. Define $f(n,k)$ as the maximum number of edges of such a graph on $n$ vertices with $\\operatorname{mp}(G)<k$.\n\nDefine $g(n,k)$ as the maximum of $\\sum_{1\\le i<j\\le k-1} a_i a_j$ over integer sequences $1\\le a_1<\\cdots<a_{k-1}$ with $\\sum_{i=1}^{k-1}a_i=n$.\n\nDoes $f(n,k)=g(n,k)$ hold for every such pair $(k,n)$?",
@@ -37,7 +23,45 @@
           "title": "卡罗、劳里和扎尔布关于度单调路径极值与互异分部基准的猜想",
           "value": "形式化明确记录了 2014 年猜想对顶点数的下界及其连通图解读，为核对反例提供了固定命题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The cutoff includes equality. Its numerator is even because k−1 and k+2 have opposite parities, so natural division is exact. At k = 3 the least eligible n is 5. A path of exactly k vertices violates the strict path bound, and adjacent equal degrees are permitted in both directions.",
+        "correspondence": {
+          "conclusion": "For every eligible k and n, the two edge-count sets are asserted to have the same greatest element. This is precisely the older equality between the graph maximum f(n,k) and the multipartite benchmark g(n,k).",
+          "correspondence": "Target.lean uses the same path condition, connected graph edge-count set, distinct positive part sizes and common greatest element as caroLauriZarbClaim in the pinned Upstream.lean. The local edge-count recursion multiplies a head part size by the sum of the remaining part sizes, then repeats on the tail, which implements the older cross-part sum.",
+          "definitions": "Section 1 defines degree-monotone paths using graph degrees and counts their vertices. On p. 2, f(n,k) is the graph edge maximum with mp(G) < k. Section 3, Proposition 3.4 on p. 12, defines g(n,k) by the sum of a_i a_j over i < j, maximized over k − 1 distinct positive part sizes totaling n.",
+          "hypotheses": "The exact range is k ≥ 3 and n ≥ (k−1)(k+2)/2. The first restriction comes from the setup in Section 3 and the second from the conjecture on p. 16. The graph is finite, simple and connected in the frozen reading.",
+          "reviewer": "site-review-yXs-s2f60dh57ls15BeTae72K3lQqkcRWgpBYuHLcJg",
+          "scope": "The README discloses its choice of the connected convention from p. 2. The original paper introduces mp(G) for connected G, yet its descriptions of f(n,k) on pp. 2 and 11 say only a graph and Section 3 gives f(n,2)=0, consistent with allowing edgeless graphs outside the conjecture range. The frozen proposition makes the connected reading explicit. The pinned connected witness belongs to both graph domains and refutes the equality under either reading.",
+          "source_statement": "Caro, Lauri and Zarb, Degree Monotone Paths, arXiv:1405.1812v1, Section 5, p. 16, first paragraph, asks whether f(n,k) = g(n,k) throughout the stated range. The frozen README spells out the definitions used in that paragraph."
+        },
+        "dependencies": "The review binds the frozen files to the revision and target digest in frozen-review-context.json. It uses the 2014 paper for the wording and definitions, and the pinned Upstream.lean and archive.md for the older claim and the counterexample. The target uses Mathlib graph and list definitions and its own multipartite scoring function.",
+        "domains": "The bounded integers k and n are represented by naturals. SimpleGraph (Fin n) ranges over finite simple undirected graphs of order n up to relabeling, and the decidable adjacency instance serves finite degree and edge counting. Each part size is a positive natural number.",
+        "evidence": {
+          "audit_sha256": "22f2bb13a6571da67af97ba976d3144112a54144d0b032bafab78820ab639ad0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bfcfcc4b297754ebb471a2ee0e0d33c96fb8aaaa6ecb7be5cf19de8dd2b831a6"
+        },
+        "nonvacuity": "The least possible total of k−1 distinct positive parts is k(k−1)/2, which the stated cutoff exceeds by k−1. The list 1, 2, …, k−2 followed by n minus the sum of those entries is admissible. The complete multipartite graph on those parts is connected and the distinct degrees bound a monotone path to at most one vertex per part. Both possible score sets are finite and nonempty.",
+        "preparer": "site-publication-f9604eba990157a04772fd5ec91e595e3df7d9d7",
+        "reviewer": "site-review-yXs-s2f60dh57ls15BeTae72K3lQqkcRWgpBYuHLcJg",
+        "source_sha256": "e59342a4533b50c7b17c42eb02e2be8a368107ac7f361ab29e80a7e2936472c7",
+        "target_digest": "7a28ae4fad53e7a7b43ec4f47d24d9855e8b4fe3b664dc2573c50eaa4b89c2c8"
+      },
+      "source": {
+        "authors": [
+          "Yair Caro",
+          "Josef Lauri",
+          "Christina Zarb"
+        ],
+        "locator": "Degree Monotone Paths, arXiv:1405.1812v1, Section 5, p. 16. The definitions are in Section 1, pp. 1–2, and Section 3, pp. 11–12. The parameter range also appears in Theorem 3.5, p. 13.",
+        "path": "README.md",
+        "prior_credit": "Caro, Lauri, and Zarb posed the equality conjecture in 2014. Trureturing’s CaroDegreeMonotoneExtremalRefutation.result gives the refutation by a connected graph on 49 vertices with 1,024 edges against a benchmark of 1,021.",
+        "revision": "f9604eba990157a04772fd5ec91e595e3df7d9d7",
+        "sha256": "e59342a4533b50c7b17c42eb02e2be8a368107ac7f361ab29e80a7e2936472c7"
+      },
+      "state": "ready",
+      "target_digest": "7a28ae4fad53e7a7b43ec4f47d24d9855e8b4fe3b664dc2573c50eaa4b89c2c8"
     }
   }
 }
