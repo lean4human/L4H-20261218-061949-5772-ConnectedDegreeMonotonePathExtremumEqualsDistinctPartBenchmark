@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At k = 3 the cutoff is 5, so n = 5 is within scope. At k = 9 the cutoff is 44 and n = 49 meets it.",
+      "clause": "parameter-range",
+      "conclusion": "The common-maximum assertion is required at every eligible pair, including pairs on the stated cutoff.",
+      "definitions": "The natural expression (k - 1) * (k + 2) / 2 has the same value as the paper’s fraction since k is at least three and the product is even.",
+      "dependencies": "Section 3, including Theorem 3.5, and the conclusion on p. 16 fix the range. The pinned older claim has the same two hypotheses.",
+      "hypotheses": "The target tests 3 ≤ k and the inclusive lower bound on n. Section 3 adopts k ≥ 3 and the first paragraph of p. 16 gives the displayed cutoff.",
+      "nonvacuity": "The domain contains, for example, k = 3 and n = 5, which admits the distinct part sizes 1 and 4 and their connected complete bipartite graph.",
+      "quantifiers": "The conjecture covers every pair of integer parameters meeting the two lower bounds. Those bounds are positive, so quantification over naturals covers exactly the eligible integers.",
+      "scope_and_credit": "These are the parameters of Caro, Lauri and Zarb’s 2014 conjecture. The archive also records a separate Caro–Tuza formulation with a different lower cutoff.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Consecutive equal degrees qualify. A path with k vertices violates the bound, and the first k vertices of any longer qualifying path form another qualifying path.",
+      "clause": "degree-monotone-path",
+      "conclusion": "The support length is bounded by k−1 at the target’s call site, which is equivalent to requiring the largest vertex count to be strictly less than k.",
+      "definitions": "Walk.IsPath enforces simplicity. The support lists the vertices in order, including the endpoints. The two IsChain relations compare ambient graph degrees, one using ≤ and the other using ≥.",
+      "dependencies": "Section 1 gives the two weak inequalities and p. 2 unifies uphill and downhill paths. Examples on pp. 8–9 include consecutive equal degrees and explain why the absence of edges joining equal degrees forces strictness.",
+      "hypotheses": "Both branches admit equality of consecutive ambient degrees. A path qualifies when all its steps satisfy the same weak direction.",
+      "nonvacuity": "Every eligible graph has a vertex and hence a one-vertex path. The connected 49-vertex witness provides a nontrivial example satisfying the eight-vertex limit.",
+      "quantifiers": "The bound ranges over all endpoints and walks and tests each walk that is a simple path and satisfies at least one of the two global degree orders.",
+      "scope_and_credit": "This is the path convention in the 2014 paper by Caro, Lauri and Zarb. The ambient degree counts neighbors anywhere in G, including vertices off the path.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Section 1 on p. 2 introduces mp for connected graphs. The unqualified descriptions of f on pp. 2 and 11 and the f(n,2)=0 remark leave room for a reading covering all graphs. The target follows the connected convention identified in the README.",
+      "clause": "graph-maximum-f",
+      "conclusion": "The first IsGreatest conjunct asserts that m is attained in the graph class and upper-bounds every edge count in that class. This is the 2014 meaning of f(n,k).",
+      "definitions": "SimpleGraph (Fin n) represents all graphs of the specified finite order by labeling their vertices. SimpleGraph.Connected supplies the connected condition and edgeFinset.card counts undirected edges once.",
+      "dependencies": "The frozen README’s definitions paragraph and the first graph extremum on p. 2 establish the chosen reading. Upstream.lean gives graph_connected, graph_path_bound and graph_card_edges for a witness usable in either domain.",
+      "hypotheses": "The target uses connected finite simple graphs and the bound of k−1 vertices on every qualifying path, as specified in the frozen manuscript.",
+      "nonvacuity": "An admissible tuple gives a connected complete multipartite graph with distinct part degrees and the required path bound. The pinned deleted-matching graph is also connected and supplies 1024 admissible edges at n = 49 and k = 9.",
+      "quantifiers": "Membership of a count means there exists a graph of order n satisfying the graph condition and path bound and having that edge count. IsGreatest then compares the proposed maximum to every member.",
+      "scope_and_credit": "The graph extremum is f in the 2014 work of Caro, Lauri and Zarb. Caro and Tuza use g for the graph extremum in the later formulation recorded in the archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The list permits the smallest positive size, one, and excludes zero and every repeated size. The repeated size in the witness is allowed because the witness is tested in the graph class.",
+      "clause": "distinct-part-domain",
+      "conclusion": "ValidParts supplies exactly the domain of the maximization in the 2014 definition of g(n,k).",
+      "definitions": "The length, sum, pairwise strict inequality and lower bound on entries express exactly k−1 positive, pairwise distinct sizes adding up to n.",
+      "dependencies": "Proposition 3.4 defines the family A_n,k explicitly. The pinned ValidParts definition captures the same four checks.",
+      "hypotheses": "The benchmark call sets the required length to k−1. Under k ≥ 3 there are at least two nonempty parts.",
+      "nonvacuity": "At the cutoff there is room for the smallest distinct positive sizes. Increasing only their final entry by the extra order preserves all strict inequalities and still yields total n.",
+      "quantifiers": "The benchmark ranges over every list of part sizes satisfying ValidParts. Sorting the pairwise distinct sizes gives exactly one increasing list per unordered size partition.",
+      "scope_and_credit": "The positive, distinct part-size restriction belongs to Caro, Lauri and Zarb’s multipartite benchmark. Their graph extremum ranges over the larger connected graph class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty recursion contributes zero. For two parts the score is their product, which counts all cross edges of the complete bipartite graph.",
+      "clause": "cross-part-benchmark-g",
+      "conclusion": "The second IsGreatest conjunct specifies the maximum of the older g(n,k) score. Each summand counts edges between the two indicated parts.",
+      "definitions": "The recursive head term is its size multiplied by the sum of the tail sizes. Expanding the product gives every term pairing the head with a later part, while recursion gives all the later pairs.",
+      "dependencies": "Proposition 3.4 states the cross-part formula. The pinned Upstream.lean checks this score through its imported edgeCount, and its benchmark_maxima assertion and the archive record the maximum.",
+      "hypotheses": "The score is used only for the positive increasing lists of length k−1 and total n admitted by ValidParts.",
+      "nonvacuity": "The benchmark has finitely many tuples and at least one at every eligible pair. At n = 49 and k = 9 its 89 tuples have greatest score 1021, attained by sizes 2, 3, 4, 6, 7, 8, 9 and 10.",
+      "quantifiers": "The score covers every unordered pair of distinct parts once. The associated count set ranges over all valid size lists and the target takes its greatest element.",
+      "scope_and_credit": "The multipartite benchmark is g in Caro, Lauri and Zarb’s 2014 paper. The later Caro–Tuza paper calls its distinct-part benchmark f and counts all pairs less the within-part pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the counterexample’s parameters the chosen graph is connected through the first part. Since it also qualifies when all graphs are allowed, broadening the reading of f preserves the lower bound of 1024 and leaves the benchmark at 1021.",
+      "clause": "universal-equality",
+      "conclusion": "The conjecture on p. 16 asks for equality of the graph maximum f and multipartite maximum g. The witness gives f(49,9) ≥ 1024 and the exact benchmark gives g(49,9) = 1021.",
+      "definitions": "A greatest element is an attained upper bound. Both finite edge-count sets are nonempty, so the existence of a common greatest element expresses equality of the two maxima.",
+      "dependencies": "The first paragraph of p. 16 states the conjecture. The pinned caroLauriZarbClaim uses the same domains and bounds, and result uses graph_card_edges, graph_path_bound, graph_connected and benchmark_maxima to refute it.",
+      "hypotheses": "The target uses the range from Section 5 and the graph and multipartite domains established above. The connected witness at n = 49 and k = 9 meets the threshold of 44.",
+      "nonvacuity": "The 49-vertex witness has eight distinct part degrees and adjacent vertices have different degrees. A weakly monotone path therefore changes degree strictly at each step and has at most eight vertices. The benchmark has an explicit attaining tuple.",
+      "quantifiers": "For each k and n passing the two bounds there must exist one m common to both sets of attainable edge counts. The value may depend on k and n.",
+      "scope_and_credit": "The frozen proposition records the conjecture of Caro, Lauri and Zarb. The counterexample is documented separately in the pinned trureturing proof and archive. The comparison gives a lower bound on the graph maximum at the witness order and an exact value of the distinct-part benchmark.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bfcfcc4b297754ebb471a2ee0e0d33c96fb8aaaa6ecb7be5cf19de8dd2b831a6",
+  "repository": "lean4human/L4H-20261218-061949-5772-ConnectedDegreeMonotonePathExtremumEqualsDistinctPartBenchmark",
+  "reviewer_operation": "site-review-yXs-s2f60dh57ls15BeTae72K3lQqkcRWgpBYuHLcJg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six findings cover the complete frozen question in README.md and wishpool_target_prop in Target.lean at the supplied source revision and digest. They trace the hypotheses to Section 3 and the first paragraph of p. 16, the vertex-count and weak ambient degree convention to Section 1 and the examples on pp. 8–9, the older graph maximum f(n,k) to p. 2 and Section 3, and the older distinct-part maximum g(n,k) to Proposition 3.4. They check the connected reading specified by the README, record the ambiguity from broader source usage, and identify the common greatest element as the conjectured equality. The pinned upstream construction and the archive document why one connected witness refutes the equality in either graph domain. The inclusive threshold, existence of admissible tuples and graphs, and treatment of equal degrees cover the relevant boundary and nonvacuity cases.",
+  "source_digest": "e59342a4533b50c7b17c42eb02e2be8a368107ac7f361ab29e80a7e2936472c7",
+  "target_id": "proposition"
+}

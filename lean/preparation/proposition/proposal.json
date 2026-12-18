@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k$ and $n$ be integers with $k\\ge 3$ and $n\\ge \\frac{(k-1)(k+2)}{2}$.",
+      "id": "parameter-range",
+      "lean_fragment": "  ∀ k n : ℕ, 3 ≤ k → (k - 1) * (k + 2) / 2 ≤ n → ∃ m,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\operatorname{mp}(G)$ be the largest number of vertices of a simple path on which the degrees in $G$ are weakly increasing or weakly decreasing along the path.",
+      "id": "degree-monotone-path",
+      "lean_fragment": "/-- Count vertices on simple paths whose ambient degrees are weakly monotone. -/\ndef CaroLauriZarbDegreeMonotone.HasDegreeMonotonePathBound {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (r : ℕ) : Prop :=\n  ∀ (u v : Fin n) (p : G.Walk u v), p.IsPath →\n    ((p.support.IsChain fun a b => G.degree a ≤ G.degree b) ∨\n      (p.support.IsChain fun a b => G.degree b ≤ G.degree a)) →\n    p.support.length ≤ r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite connected simple graph $G$, let $\\operatorname{mp}(G)$ be the largest number of vertices of a simple path on which the degrees in $G$ are weakly increasing or weakly decreasing along the path. Define $f(n,k)$ as the maximum number of edges of such a graph on $n$ vertices with $\\operatorname{mp}(G)<k$.",
+      "id": "graph-maximum-f",
+      "lean_fragment": "def CaroLauriZarbDegreeMonotone.graphEdgeCounts (n r : ℕ)\n    (condition : SimpleGraph (Fin n) → Prop) : Set ℕ :=\n  {m | ∃ (G : SimpleGraph (Fin n)) (d : DecidableRel G.Adj),\n    letI := d\n    condition G ∧ CaroLauriZarbDegreeMonotone.HasDegreeMonotonePathBound G r ∧\n      G.edgeFinset.card = m}\n\ndef CaroLauriZarbDegreeMonotone.distinctPartEdgeCounts (n r : ℕ)\n    (score : List ℕ → ℕ) : Set ℕ :=\n  {m | ∃ sizes, CaroLauriZarbDegreeMonotone.ValidParts n r sizes ∧ score sizes = m}\n\n/-- Caro, Lauri, and Zarb, Degree Monotone Paths, arXiv:1405.1812v1, §5, p. 16. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k n : ℕ, 3 ≤ k → (k - 1) * (k + 2) / 2 ≤ n → ∃ m,\n    IsGreatest (CaroLauriZarbDegreeMonotone.graphEdgeCounts n (k - 1) SimpleGraph.Connected) m ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "over integer sequences $1\\le a_1<\\cdots<a_{k-1}$ with $\\sum_{i=1}^{k-1}a_i=n$.",
+      "id": "distinct-part-domain",
+      "lean_fragment": "/-- Increasing positive part sizes list each partition once. -/\ndef CaroLauriZarbDegreeMonotone.ValidParts (n r : ℕ) (sizes : List ℕ) : Prop :=\n  sizes.length = r ∧ sizes.sum = n ∧ sizes.Pairwise (· < ·) ∧\n    ∀ a ∈ sizes, 1 ≤ a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $g(n,k)$ as the maximum of $\\sum_{1\\le i<j\\le k-1} a_i a_j$",
+      "id": "cross-part-benchmark-g",
+      "lean_fragment": "/-- Count cross-part vertex pairs in a complete multipartite graph. -/\ndef CaroLauriZarbDegreeMonotone.edgeCount : List Nat → Nat\n  | [] => 0\n  | a :: tail => a * tail.sum + CaroLauriZarbDegreeMonotone.edgeCount tail\n\ndef CaroLauriZarbDegreeMonotone.graphEdgeCounts (n r : ℕ)\n    (condition : SimpleGraph (Fin n) → Prop) : Set ℕ :=\n  {m | ∃ (G : SimpleGraph (Fin n)) (d : DecidableRel G.Adj),\n    letI := d\n    condition G ∧ CaroLauriZarbDegreeMonotone.HasDegreeMonotonePathBound G r ∧\n      G.edgeFinset.card = m}\n\ndef CaroLauriZarbDegreeMonotone.distinctPartEdgeCounts (n r : ℕ)\n    (score : List ℕ → ℕ) : Set ℕ :=\n  {m | ∃ sizes, CaroLauriZarbDegreeMonotone.ValidParts n r sizes ∧ score sizes = m}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $f(n,k)=g(n,k)$ hold for every such pair $(k,n)$?",
+      "id": "universal-equality",
+      "lean_fragment": "/-- Caro, Lauri, and Zarb, Degree Monotone Paths, arXiv:1405.1812v1, §5, p. 16. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k n : ℕ, 3 ≤ k → (k - 1) * (k + 2) / 2 ≤ n → ∃ m,\n    IsGreatest (CaroLauriZarbDegreeMonotone.graphEdgeCounts n (k - 1) SimpleGraph.Connected) m ∧\n    IsGreatest (CaroLauriZarbDegreeMonotone.distinctPartEdgeCounts n (k - 1)\n      CaroLauriZarbDegreeMonotone.edgeCount) m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f9604eba990157a04772fd5ec91e595e3df7d9d7",
+  "reading": {
+    "en": {
+      "contribution": "The paper showed that this construction gives a lower bound and conjectured that it always gives the maximum once the graph is large enough. The archived counterexample joins vertices across groups, including two groups of the same size, then removes a set of edges with no shared endpoints to give those two groups different degrees. The resulting connected graph has more edges than any graph in the benchmark at that order, while every degree-monotone path stays within the required limit.",
+      "credit": "Yair Caro, Josef Lauri, and Christina Zarb posed the conjecture in the conclusion of Degree Monotone Paths. The counterexample and its edge comparison are documented in the pinned trureturing formalization and its accompanying archive.",
+      "motivation": "How many edges can a graph have before it must contain a long path along which the number of neighbors never changes direction? Splitting the vertices into groups of different sizes and joining every pair from different groups gives a natural benchmark. Along a degree-monotone path, each group can contribute at most one vertex.",
+      "statement": "Let $k$ and $n$ be integers with $k\\ge 3$ and $n\\ge \\frac{(k-1)(k+2)}{2}$.\n\nFor a finite connected simple graph $G$, let $\\operatorname{mp}(G)$ be the largest number of vertices of a simple path on which the degrees in $G$ are weakly increasing or weakly decreasing along the path. Define $f(n,k)$ as the maximum number of edges of such a graph on $n$ vertices with $\\operatorname{mp}(G)<k$.\n\nDefine $g(n,k)$ as the maximum of $\\sum_{1\\le i<j\\le k-1} a_i a_j$ over integer sequences $1\\le a_1<\\cdots<a_{k-1}$ with $\\sum_{i=1}^{k-1}a_i=n$.\n\nDoes $f(n,k)=g(n,k)$ hold for every such pair $(k,n)$?",
+      "title": "Caro–Lauri–Zarb’s conjecture on the degree-monotone path extremum and the distinct-part benchmark"
+    },
+    "zh": {
+      "contribution": "论文证明了这种构造给出边数下界，并猜想顶点足够多时，基准就是最大边数。归档中的反例也把顶点分组并连接不同组之间的顶点，其中有两组大小相同。删去一组互不共端点的边后，这两组的顶点度数不同。所得连通图的边数超过了同一顶点数下的基准，同时每条度单调路径都满足题设的顶点数上限。",
+      "credit": "这项猜想由 Yair Caro、Josef Lauri 和 Christina Zarb 在论文《Degree Monotone Paths》的结语中提出。反例及其边数比较见固定版本的 trureturing 形式化文件及随附的归档说明。",
+      "motivation": "在必须出现一条较长的路径、且沿途各顶点的邻居数始终不减或始终不增之前，图最多能有多少条边？把顶点分成大小各不相同的组，并连接所有分属不同组的顶点对，就能得到一个自然的比较基准。度单调路径从每组至多经过一个顶点。",
+      "statement": "设 $k$ 和 $n$ 为整数，满足 $k\\ge 3$ 且 $n\\ge \\frac{(k-1)(k+2)}{2}$。\n\n对有限连通简单图 $G$，令 $\\operatorname{mp}(G)$ 为度单调简单路径的最大顶点数。度单调指路径上各顶点在 $G$ 中的度沿路径顺序单调不减或单调不增。令 $f(n,k)$ 为具有 $n$ 个顶点且满足 $\\operatorname{mp}(G)<k$ 的这类图的最大边数。\n\n令 $g(n,k)$ 为 $\\sum_{1\\le i<j\\le k-1} a_i a_j$ 在满足 $1\\le a_1<\\cdots<a_{k-1}$ 且 $\\sum_{i=1}^{k-1}a_i=n$ 的整数序列上所取的最大值。\n\n对于每一对这样的 $(k,n)$，是否都有 $f(n,k)=g(n,k)$？",
+      "title": "卡罗、劳里和扎尔布关于度单调路径极值与互异分部基准的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-061949-5772-ConnectedDegreeMonotonePathExtremumEqualsDistinctPartBenchmark",
+  "review_scope": {
+    "boundary_cases": "The cutoff includes equality. Its numerator is even because k−1 and k+2 have opposite parities, so natural division is exact. At k = 3 the least eligible n is 5. A path of exactly k vertices violates the strict path bound, and adjacent equal degrees are permitted in both directions.",
+    "correspondence": {
+      "conclusion": "For every eligible k and n, the two edge-count sets are asserted to have the same greatest element. This is precisely the older equality between the graph maximum f(n,k) and the multipartite benchmark g(n,k).",
+      "correspondence": "Target.lean uses the same path condition, connected graph edge-count set, distinct positive part sizes and common greatest element as caroLauriZarbClaim in the pinned Upstream.lean. The local edge-count recursion multiplies a head part size by the sum of the remaining part sizes, then repeats on the tail, which implements the older cross-part sum.",
+      "definitions": "Section 1 defines degree-monotone paths using graph degrees and counts their vertices. On p. 2, f(n,k) is the graph edge maximum with mp(G) < k. Section 3, Proposition 3.4 on p. 12, defines g(n,k) by the sum of a_i a_j over i < j, maximized over k − 1 distinct positive part sizes totaling n.",
+      "hypotheses": "The exact range is k ≥ 3 and n ≥ (k−1)(k+2)/2. The first restriction comes from the setup in Section 3 and the second from the conjecture on p. 16. The graph is finite, simple and connected in the frozen reading.",
+      "reviewer": "site-review-yXs-s2f60dh57ls15BeTae72K3lQqkcRWgpBYuHLcJg",
+      "scope": "The README discloses its choice of the connected convention from p. 2. The original paper introduces mp(G) for connected G, yet its descriptions of f(n,k) on pp. 2 and 11 say only a graph and Section 3 gives f(n,2)=0, consistent with allowing edgeless graphs outside the conjecture range. The frozen proposition makes the connected reading explicit. The pinned connected witness belongs to both graph domains and refutes the equality under either reading.",
+      "source_statement": "Caro, Lauri and Zarb, Degree Monotone Paths, arXiv:1405.1812v1, Section 5, p. 16, first paragraph, asks whether f(n,k) = g(n,k) throughout the stated range. The frozen README spells out the definitions used in that paragraph."
+    },
+    "dependencies": "The review binds the frozen files to the revision and target digest in frozen-review-context.json. It uses the 2014 paper for the wording and definitions, and the pinned Upstream.lean and archive.md for the older claim and the counterexample. The target uses Mathlib graph and list definitions and its own multipartite scoring function.",
+    "domains": "The bounded integers k and n are represented by naturals. SimpleGraph (Fin n) ranges over finite simple undirected graphs of order n up to relabeling, and the decidable adjacency instance serves finite degree and edge counting. Each part size is a positive natural number.",
+    "nonvacuity": "The least possible total of k−1 distinct positive parts is k(k−1)/2, which the stated cutoff exceeds by k−1. The list 1, 2, …, k−2 followed by n minus the sum of those entries is admissible. The complete multipartite graph on those parts is connected and the distinct degrees bound a monotone path to at most one vertex per part. Both possible score sets are finite and nonempty.",
+    "preparer": "site-publication-f9604eba990157a04772fd5ec91e595e3df7d9d7",
+    "reviewer": "site-review-yXs-s2f60dh57ls15BeTae72K3lQqkcRWgpBYuHLcJg",
+    "source_sha256": "e59342a4533b50c7b17c42eb02e2be8a368107ac7f361ab29e80a7e2936472c7",
+    "target_digest": "7a28ae4fad53e7a7b43ec4f47d24d9855e8b4fe3b664dc2573c50eaa4b89c2c8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yair Caro",
+      "Josef Lauri",
+      "Christina Zarb"
+    ],
+    "locator": "Degree Monotone Paths, arXiv:1405.1812v1, Section 5, p. 16. The definitions are in Section 1, pp. 1–2, and Section 3, pp. 11–12. The parameter range also appears in Theorem 3.5, p. 13.",
+    "path": "README.md",
+    "prior_credit": "Caro, Lauri, and Zarb posed the equality conjecture in 2014. Trureturing’s CaroDegreeMonotoneExtremalRefutation.result gives the refutation by a connected graph on 49 vertices with 1,024 edges against a benchmark of 1,021.",
+    "revision": "f9604eba990157a04772fd5ec91e595e3df7d9d7",
+    "sha256": "e59342a4533b50c7b17c42eb02e2be8a368107ac7f361ab29e80a7e2936472c7"
+  },
+  "source_digest": "e59342a4533b50c7b17c42eb02e2be8a368107ac7f361ab29e80a7e2936472c7",
+  "sources": {
+    "README.md": {
+      "sha256": "e59342a4533b50c7b17c42eb02e2be8a368107ac7f361ab29e80a7e2936472c7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Order.BigOperators.Group.List\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.Combinatorics.SimpleGraph.DegreeSum\nimport Mathlib.Combinatorics.SimpleGraph.Paths\nimport Mathlib.Data.List.Chain\n\n/-- Count vertices on simple paths whose ambient degrees are weakly monotone. -/\ndef CaroLauriZarbDegreeMonotone.HasDegreeMonotonePathBound {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (r : ℕ) : Prop :=\n  ∀ (u v : Fin n) (p : G.Walk u v), p.IsPath →\n    ((p.support.IsChain fun a b => G.degree a ≤ G.degree b) ∨\n      (p.support.IsChain fun a b => G.degree b ≤ G.degree a)) →\n    p.support.length ≤ r\n\n/-- Increasing positive part sizes list each partition once. -/\ndef CaroLauriZarbDegreeMonotone.ValidParts (n r : ℕ) (sizes : List ℕ) : Prop :=\n  sizes.length = r ∧ sizes.sum = n ∧ sizes.Pairwise (· < ·) ∧\n    ∀ a ∈ sizes, 1 ≤ a\n\n/-- Count cross-part vertex pairs in a complete multipartite graph. -/\ndef CaroLauriZarbDegreeMonotone.edgeCount : List Nat → Nat\n  | [] => 0\n  | a :: tail => a * tail.sum + CaroLauriZarbDegreeMonotone.edgeCount tail\n\ndef CaroLauriZarbDegreeMonotone.graphEdgeCounts (n r : ℕ)\n    (condition : SimpleGraph (Fin n) → Prop) : Set ℕ :=\n  {m | ∃ (G : SimpleGraph (Fin n)) (d : DecidableRel G.Adj),\n    letI := d\n    condition G ∧ CaroLauriZarbDegreeMonotone.HasDegreeMonotonePathBound G r ∧\n      G.edgeFinset.card = m}\n\ndef CaroLauriZarbDegreeMonotone.distinctPartEdgeCounts (n r : ℕ)\n    (score : List ℕ → ℕ) : Set ℕ :=\n  {m | ∃ sizes, CaroLauriZarbDegreeMonotone.ValidParts n r sizes ∧ score sizes = m}\n\n/-- Caro, Lauri, and Zarb, Degree Monotone Paths, arXiv:1405.1812v1, §5, p. 16. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k n : ℕ, 3 ≤ k → (k - 1) * (k + 2) / 2 ≤ n → ∃ m,\n    IsGreatest (CaroLauriZarbDegreeMonotone.graphEdgeCounts n (k - 1) SimpleGraph.Connected) m ∧\n    IsGreatest (CaroLauriZarbDegreeMonotone.distinctPartEdgeCounts n (k - 1)\n      CaroLauriZarbDegreeMonotone.edgeCount) m\n",
+    "state": "preparing",
+    "target_digest": "7a28ae4fad53e7a7b43ec4f47d24d9855e8b4fe3b664dc2573c50eaa4b89c2c8"
+  },
+  "target_id": "proposition"
+}
